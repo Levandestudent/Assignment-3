@@ -114,7 +114,9 @@ print(dfcc_scaled.shape)
 """
 Splitting data set by 80/20 for training and testing by multiplier test_size = 0.2
 """
-X_Train, X_Test, Y_Train, Y_Test = train_test_split(x, y, test_size = 0.2, random_state=42)
+X = dfcc_scaled.drop(columns=["event"])   # all feature columns
+y = dfcc_scaled["event"] 
+X_Train, X_Test, Y_Train, Y_Test = train_test_split(X, y, test_size = 0.2, random_state=42)
 print(f'80% of Train Set : {X_Train.shape[0]} and Labels of Train Set : {Y_Train.shape[0]}')
 print(f'20% of Test Set : {X_Test.shape[0]} and Labels of Test Set : {Y_Test.shape[0]}')
 
